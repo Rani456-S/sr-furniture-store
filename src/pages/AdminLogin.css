@@ -1,0 +1,88 @@
+/* GLOBAL FIX (VERY IMPORTANT) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FULL PAGE CENTER */
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e3eaf0, #cfd9df);
+}
+
+/* LOGIN CARD */
+.admin-login-card {
+  width: 380px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+/* TITLE */
+.admin-login-card h2 {
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* INPUT FIELDS */
+.admin-login-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.admin-login-card input:focus {
+  border-color: #43cea2;
+  box-shadow: 0 0 0 2px rgba(67, 206, 162, 0.2);
+}
+
+/* LOGIN BUTTON */
+/* LOGIN BUTTON - SMALLER & BLUE */
+.admin-login-card button {
+  width: 50%;
+  margin-top: 14px;
+
+  /* 🔹 Size slightly reduced */
+  padding: 12px;          /* was 14px */
+  font-size: 16px;        /* was 18px */
+  border-radius: 26px;    /* was 30px */
+
+  border: none;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+
+  /* 🔵 PURE BLUE GRADIENT */
+  background: linear-gradient(145deg, #1e88e5, #0d47a1);
+
+  box-shadow: 0 6px 18px rgba(13, 71, 161, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(13, 71, 161, 0.55);
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+  .admin-login-card {
+    width: 100%;
+    margin: 0 16px;
+    padding: 26px;
+  }
+}

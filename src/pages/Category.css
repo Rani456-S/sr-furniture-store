@@ -1,0 +1,408 @@
+/* =========================
+   CATEGORY PAGE LAYOUT
+========================= */
+.category-page {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background: #f6f6f6;
+}
+
+/* =========================
+   FILTERS (LEFT)
+========================= */
+.filters {
+  width: 165px;                 /* ✅ FIXED (was too small) */
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.filter-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.filter-section h4 {
+  margin: 14px 0 8px;
+  font-size: 16px;
+}
+
+.filter-section label {
+  display: block;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Reset Button */
+.reset-btn {
+  width: auto;              /* 🔥 not full width */
+  padding: 6px 14px;        /* 🔥 smaller */
+  font-size: 14px;          /* 🔥 smaller text */
+  font-weight: 600;
+  background: #e74c3c;      /* clean red */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+  cursor: pointer;
+  display: inline-block;   /* 🔥 important */
+}
+
+.reset-btn:hover {
+  background: #c0392b;
+}
+
+/* =========================
+   PRODUCTS (RIGHT)
+========================= */
+.products {
+  flex: 1;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+.product-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* Product Name */
+.product-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0 6px;
+}
+
+/* ⭐ Rating */
+.stars {
+  color: #d4af37;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* 💰 PRICE (FIXED SIZE) */
+.product-card .price {
+  font-size: 15px;          /* ✅ FINAL PRICE SIZE */
+  font-weight: 600;
+  color: #000;
+  margin: 6px 0 10px;
+}
+
+/* View Details / Button */
+.product-card button {
+  background: #111;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* =========================
+   RATING FILTER
+========================= */
+.rating-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.rating-row input {
+  accent-color: #d4af37;
+}
+
+.rating-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* =========================
+   MOBILE FILTER BUTTON
+========================= */
+.mobile-filter-btn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 30px;
+  z-index: 100;
+}
+
+/* =========================
+   MOBILE DRAWER
+========================= */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+}
+
+.filter-drawer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  animation: slideUp 0.3s ease;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .category-page {
+    flex-direction: column;
+    padding-bottom: 90px;
+  }
+
+  .filters {
+    display: none;
+  }
+
+  .mobile-filter-btn {
+    display: block;
+  }
+}
+
+/* ============================
+   ⭐ GOLD STAR COLOR (FILTER)
+============================ */
+.rating-row .stars,
+.rating-option .stars {
+  color: #d4af37;     /* GOLD */
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+/* Align rating nicely */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-text {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ============================
+   🔴 RESET BUTTON – SMALL
+============================ */
+.reset-btn {
+  width: auto;          /* NOT full width */
+  padding: 6px 16px;    /* Smaller size */
+  font-size: 14px;
+  border-radius: 6px;
+  background: #c0392b;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+/* ⭐ PRODUCT CARD STARS */
+.stars {
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.stars .filled {
+  color: #d4af37;        /* GOLD */
+}
+
+.stars .empty {
+  color: #ccc;           /* LIGHT GREY */
+}
+/* ============================= */
+/* ⭐ RATING FILTER – GOLD STARS */
+/* ============================= */
+
+.rating-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Hide default radio */
+.rating-row input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #d4af37;
+  border-radius: 50%;
+  position: relative;
+}
+
+/* Checked dot */
+.rating-row input[type="radio"]:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #d4af37;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+}
+
+/* ⭐ GOLD STARS */
+.rating-stars {
+  color: #d4af37;          /* GOLD */
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+/* "& up" text */
+.rating-text {
+  font-size: 14px;
+  color: #555;
+}
+/* ================================
+   📱 MOBILE FILTER SUPPORT
+================================ */
+
+/* Hide sidebar filter on mobile */
+@media (max-width: 768px) {
+  .filters {
+    display: none;
+  }
+}
+
+/* ================================
+   🔘 MOBILE FILTER BUTTON
+================================ */
+.mobile-filter-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-filter-btn {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #111;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    border: none;
+    z-index: 999;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+}
+
+/* ================================
+   📦 FILTER OVERLAY
+================================ */
+.filter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+}
+
+/* ================================
+   ⬆️ FILTER DRAWER
+================================ */
+.filter-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 20px;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease;
+}
+
+/* Drawer Header */
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.drawer-header button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
